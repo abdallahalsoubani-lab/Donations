@@ -48,7 +48,9 @@ struct HomeView: View {
                             .multilineTextAlignment(.center)
 
                         // CTA Button
-                        AppButton(title: "استكشف الحملات", action: {})
+                        AppButton(title: "استكشف الحملات", action: {
+                            Router.shared.navigate(to: "/campaigns")
+                        })
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 32)
@@ -380,10 +382,10 @@ struct CampaignCardView: View {
 struct BottomNavigationView: View {
     var body: some View {
         HStack(spacing: 0) {
-            NavigationTab(icon: "person.fill", label: "حسابي")
-            NavigationTab(icon: "chart.bar.fill", label: "الإحصائية")
-            NavigationTab(icon: "heart.fill", label: "الحملات")
-            NavigationTab(icon: "house.fill", label: "الرئيسية", isActive: true)
+            NavigationTab(icon: "person.fill", label: "حسابي", route: "/account")
+            NavigationTab(icon: "chart.bar.fill", label: "الإحصائية", route: "/statistics")
+            NavigationTab(icon: "heart.fill", label: "الحملات", route: "/campaigns")
+            NavigationTab(icon: "house.fill", label: "الرئيسية", isActive: true, route: "/home")
         }
         .padding(.vertical, 12)
         .background(Color.white)
@@ -395,18 +397,25 @@ struct NavigationTab: View {
     let icon: String
     let label: String
     var isActive: Bool = false
+    let route: String
 
     var body: some View {
-        VStack(spacing: 4) {
-            Image(systemName: icon)
-                .font(.system(size: 20))
-                .foregroundColor(isActive ? Color(red: 0, green: 0.667, blue: 0.667) : .gray)
+        Button(action: {
+            if !isActive {
+                Router.shared.navigate(to: route)
+            }
+        }) {
+            VStack(spacing: 4) {
+                Image(systemName: icon)
+                    .font(.system(size: 20))
+                    .foregroundColor(isActive ? Color(red: 0, green: 0.667, blue: 0.667) : .gray)
 
-            Text(label)
-                .font(.system(size: 10, weight: .regular))
-                .foregroundColor(isActive ? Color(red: 0, green: 0.667, blue: 0.667) : .gray)
+                Text(label)
+                    .font(.system(size: 10, weight: .regular))
+                    .foregroundColor(isActive ? Color(red: 0, green: 0.667, blue: 0.667) : .gray)
+            }
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity)
     }
 }
 

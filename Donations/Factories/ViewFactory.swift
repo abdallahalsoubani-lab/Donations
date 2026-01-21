@@ -12,6 +12,11 @@ final class ViewFactory {
         return UIHostingController(rootViewController: homeView)
     }
 
+    static func makeCampaignsView() -> UIViewController {
+        let campaignsView = CampaignsView()
+        return UIHostingController(rootViewController: campaignsView)
+    }
+
     static func makeAppGuideView() -> UIViewController {
         let appGuideView = AppGuideView()
         return UIHostingController(rootViewController: appGuideView)
