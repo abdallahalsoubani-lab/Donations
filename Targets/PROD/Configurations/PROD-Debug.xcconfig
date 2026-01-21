@@ -1,0 +1,6 @@
+// PROD Debug Configuration
+#include "../Configurations/PROD-Application.xcconfig"
+#include "../../Shared/Configurations/Debug.xcconfig"
+
+// Debug specific settings for PROD
+ENABLE_TESTABILITY = YES

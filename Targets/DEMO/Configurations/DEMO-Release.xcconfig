@@ -1,0 +1,6 @@
+// DEMO Release Configuration
+#include "../Configurations/DEMO-Application.xcconfig"
+#include "../../Shared/Configurations/Release.xcconfig"
+
+// Release specific settings for DEMO
+ENABLE_TESTABILITY = NO

@@ -1,0 +1,6 @@
+// PROD Release Configuration
+#include "../Configurations/PROD-Application.xcconfig"
+#include "../../Shared/Configurations/Release.xcconfig"
+
+// Release specific settings for PROD
+ENABLE_TESTABILITY = NO

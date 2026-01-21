@@ -1,0 +1,6 @@
+// DEMO Staging Configuration
+#include "../Configurations/DEMO-Application.xcconfig"
+#include "../../Shared/Configurations/Staging.xcconfig"
+
+// Staging specific settings for DEMO
+ENABLE_TESTABILITY = YES

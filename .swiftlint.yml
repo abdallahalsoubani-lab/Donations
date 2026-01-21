@@ -1,0 +1,16 @@
+disabled_rules:
+  - trailing_whitespace
+  - todo
+  - force_cast
+  - force_try
+
+opt_in_rules:
+  - missing_docs
+  - cyclomatic_complexity
+
+line_length: 120
+type_body_length: 300
+function_body_length: 100
+file_length: 400
+
+reporter: xcode

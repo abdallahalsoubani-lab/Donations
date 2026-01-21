@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CLIENT_ID</key>
+    <string>PROD_CLIENT_ID</string>
+    <key>REVERSED_CLIENT_ID</key>
+    <string>com.googleusercontent.apps.PROD</string>
+    <key>API_KEY</key>
+    <string>PROD_API_KEY</string>
+    <key>GCM_SENDER_ID</key>
+    <string>PROD_GCM_SENDER_ID</string>
+    <key>PLIST_VERSION</key>
+    <string>1</string>
+    <key>BUNDLE_ID</key>
+    <string>com.alsoubani.donations</string>
+    <key>PROJECT_ID</key>
+    <string>donations</string>
+    <key>STORAGE_BUCKET</key>
+    <string>donations.appspot.com</string>
+    <key>IS_ADS_ENABLED</key>
+    <false/>
+    <key>IS_ANALYTICS_ENABLED</key>
+    <false/>
+    <key>IS_APPINVITE_ENABLED</key>
+    <true/>
+    <key>IS_GCM_ENABLED</key>
+    <true/>
+    <key>IS_SIGNIN_ENABLED</key>
+    <true/>
+    <key>GOOGLE_APP_ID</key>
+    <string>1:PROD_NUMBER:ios:PROD_APP_ID</string>
+    <key>DATABASE_URL</key>
+    <string>https://donations.firebaseio.com</string>
+</dict>
+</plist>

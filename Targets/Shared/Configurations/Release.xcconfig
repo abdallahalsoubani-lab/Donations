@@ -1,0 +1,17 @@
+// Release Configuration
+#include "Base.xcconfig"
+
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+COPY_PHASE_STRIP = YES
+SWIFT_OPTIMIZATION_LEVEL = -Osize
+GCC_OPTIMIZATION_LEVEL = 2
+ENABLE_DEBUG_DYLIB = NO
+MTL_ENABLE_DEBUG_INFO = NO
+STRIP_INSTALLED_PRODUCT = YES
+
+// Compiler Optimization
+LLVM_LTO = YES
+DEAD_CODE_STRIPPING = YES
+
+// Other Flags
+OTHER_SWIFT_FLAGS = -D RELEASE -suppress-warnings

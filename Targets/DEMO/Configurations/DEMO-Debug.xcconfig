@@ -1,0 +1,6 @@
+// DEMO Debug Configuration
+#include "../Configurations/DEMO-Application.xcconfig"
+#include "../../Shared/Configurations/Debug.xcconfig"
+
+// Debug specific settings for DEMO
+ENABLE_TESTABILITY = YES

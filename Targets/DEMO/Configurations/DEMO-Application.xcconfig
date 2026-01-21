@@ -1,0 +1,11 @@
+// DEMO Flavor Application Configuration
+APP_NAME = Donations Demo
+APP_DISPLAY_NAME = Donations Demo
+CLIENT_NAME = DEMO
+APP_IDENTIFIER = com.alsoubani.donations.demo
+TEAM_ID =
+BANK_CODE = DEMO
+CONFIG_KEY = DEMO_KEY
+API_ENCRYPTION = YES
+API_BASE_URL = https://demo.api.donations.com
+FIREBASE_CONFIG_NAME = GoogleService-Info-Demo

@@ -1,0 +1,6 @@
+// PROD Staging Configuration
+#include "../Configurations/PROD-Application.xcconfig"
+#include "../../Shared/Configurations/Staging.xcconfig"
+
+// Staging specific settings for PROD
+ENABLE_TESTABILITY = YES

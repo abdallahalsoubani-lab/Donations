@@ -1,0 +1,12 @@
+input_dir: Donations/Resources
+output_dir: Donations/Generated
+strings:
+  inputs: Strings
+  outputs:
+    - template_name: structured-swift5
+      output: L10n.swift
+assets:
+  inputs: Assets.xcassets
+  outputs:
+    - template_name: swift5
+      output: Assets.swift
