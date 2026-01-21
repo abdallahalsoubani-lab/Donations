@@ -17,6 +17,16 @@ final class ViewFactory {
         return UIHostingController(rootViewController: campaignsView)
     }
 
+    static func makeStatisticsView() -> UIViewController {
+        let statisticsView = StatisticsView()
+        return UIHostingController(rootViewController: statisticsView)
+    }
+
+    static func makeProfileView() -> UIViewController {
+        let profileView = ProfileView()
+        return UIHostingController(rootViewController: profileView)
+    }
+
     static func makeAppGuideView() -> UIViewController {
         let appGuideView = AppGuideView()
         return UIHostingController(rootViewController: appGuideView)

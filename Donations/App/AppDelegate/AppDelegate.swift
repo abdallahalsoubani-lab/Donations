@@ -20,6 +20,8 @@ final class AppDelegate: PluggableApplicationDelegate {
                 AuthenticationAppNavigation(),
                 HomeNavigation(),
                 CampaignsNavigation(),
+                StatisticsNavigation(),
+                ProfileNavigation(),
                 CustomAlertNavigation(),
                 AppGuideNavigation()
             ])
