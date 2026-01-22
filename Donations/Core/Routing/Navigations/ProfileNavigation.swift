@@ -1,8 +1,6 @@
 import UIKit
 
 class ProfileNavigation: AppNavigation {
-    weak var window: UIWindow?
-
     func canHandle(route: String) -> Bool {
         route == "/account"
     }
@@ -12,6 +10,6 @@ class ProfileNavigation: AppNavigation {
         let navigationController = UINavigationController(rootViewController: profileViewController)
         navigationController.isNavigationBarHidden = true
 
-        window?.rootViewController = navigationController
+        Router.shared.window?.rootViewController = navigationController
     }
 }

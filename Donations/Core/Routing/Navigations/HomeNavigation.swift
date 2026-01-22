@@ -1,8 +1,6 @@
 import UIKit
 
 class HomeNavigation: AppNavigation {
-    weak var window: UIWindow?
-
     func canHandle(route: String) -> Bool {
         route == "/home"
     }
@@ -12,6 +10,6 @@ class HomeNavigation: AppNavigation {
         let navigationController = UINavigationController(rootViewController: homeViewController)
         navigationController.isNavigationBarHidden = true
 
-        window?.rootViewController = navigationController
+        Router.shared.window?.rootViewController = navigationController
     }
 }

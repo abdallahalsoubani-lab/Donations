@@ -4,7 +4,7 @@ import UIKit
 final class AppDelegate: PluggableApplicationDelegate {
     override func services() -> [ApplicationService] {
         [
-            FirebasePlugin(),
+//            FirebasePlugin(),
             NotificationPlugin(),
             WindowPlugin(
                 delegate: self,

@@ -1,8 +1,6 @@
 import UIKit
 
 class AppGuideNavigation: AppNavigation {
-    weak var window: UIWindow?
-
     func canHandle(route: String) -> Bool {
         route == "/app-guide"
     }
@@ -12,6 +10,6 @@ class AppGuideNavigation: AppNavigation {
         let navigationController = UINavigationController(rootViewController: appGuideViewController)
         navigationController.isNavigationBarHidden = true
 
-        window?.rootViewController = navigationController
+        Router.shared.window?.rootViewController = navigationController
     }
 }

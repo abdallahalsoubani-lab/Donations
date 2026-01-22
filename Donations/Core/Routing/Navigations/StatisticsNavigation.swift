@@ -1,8 +1,6 @@
 import UIKit
 
 class StatisticsNavigation: AppNavigation {
-    weak var window: UIWindow?
-
     func canHandle(route: String) -> Bool {
         route == "/statistics"
     }
@@ -12,6 +10,6 @@ class StatisticsNavigation: AppNavigation {
         let navigationController = UINavigationController(rootViewController: statisticsViewController)
         navigationController.isNavigationBarHidden = true
 
-        window?.rootViewController = navigationController
+        Router.shared.window?.rootViewController = navigationController
     }
 }

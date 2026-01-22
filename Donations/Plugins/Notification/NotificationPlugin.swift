@@ -1,7 +1,7 @@
 import UIKit
 import UserNotifications
 
-final class NotificationPlugin: ApplicationService {
+final class NotificationPlugin: NSObject, ApplicationService {
     func start() {
         UNUserNotificationCenter.current().delegate = self
         requestNotificationPermissions()

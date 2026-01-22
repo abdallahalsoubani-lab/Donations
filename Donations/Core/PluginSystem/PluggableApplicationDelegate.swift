@@ -2,8 +2,8 @@ import UIKit
 
 /// Base class for application delegate with plugin support
 open class PluggableApplicationDelegate: UIResponder, UIApplicationDelegate {
-    var window: UIWindow?
-    private var services: [ApplicationService] = []
+    public var window: UIWindow?
+    private var appServices: [ApplicationService] = []
 
     /// Override this method to provide your application services
     open func services() -> [ApplicationService] {
@@ -12,20 +12,20 @@ open class PluggableApplicationDelegate: UIResponder, UIApplicationDelegate {
 
     // MARK: - UIApplicationDelegate
 
-    func application(
+    public func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
-        services = self.services()
-        services.forEach { $0.start() }
+        appServices = self.services()
+        appServices.forEach { $0.start() }
         return true
     }
 
-    func applicationWillTerminate(_ application: UIApplication) {
-        services.forEach { $0.stop() }
+    public func applicationWillTerminate(_ application: UIApplication) {
+        appServices.forEach { $0.stop() }
     }
 
-    func application(
+    public func application(
         _ application: UIApplication,
         configurationForConnecting connectingSceneSession: UISceneSession,
         options: UIScene.ConnectionOptions

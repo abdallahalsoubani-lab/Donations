@@ -21,6 +21,13 @@ final class Router {
     static let shared = Router()
 
     private var navigations: [AppNavigation] = []
+    
+    var window: UIWindow? {
+        return UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap { $0.windows }
+            .first { $0.isKeyWindow }
+    }
 
     func register(navigations: [AppNavigation]) {
         self.navigations = navigations

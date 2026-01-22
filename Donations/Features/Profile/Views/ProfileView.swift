@@ -75,7 +75,7 @@ struct ProfileHeaderView: View {
 }
 
 // MARK: - Bottom Navigation
-struct BottomNavigationView: View {
+private struct BottomNavigationView: View {
     enum Tab {
         case home
         case statistics
@@ -98,7 +98,7 @@ struct BottomNavigationView: View {
     }
 }
 
-struct NavigationTabItem: View {
+private struct NavigationTabItem: View {
     let icon: String
     let label: String
     let isActive: Bool

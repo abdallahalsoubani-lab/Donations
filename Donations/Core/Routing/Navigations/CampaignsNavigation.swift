@@ -1,8 +1,6 @@
 import UIKit
 
 class CampaignsNavigation: AppNavigation {
-    weak var window: UIWindow?
-
     func canHandle(route: String) -> Bool {
         route == "/campaigns"
     }
@@ -12,6 +10,6 @@ class CampaignsNavigation: AppNavigation {
         let navigationController = UINavigationController(rootViewController: campaignsViewController)
         navigationController.isNavigationBarHidden = true
 
-        window?.rootViewController = navigationController
+        Router.shared.window?.rootViewController = navigationController
     }
 }

@@ -6,7 +6,15 @@ struct HomeView: View {
 
     var body: some View {
         ZStack {
-            Color(red: 0.97, green: 0.99, blue: 0.99).ignoresSafeArea()
+            LinearGradient(
+                colors: [
+                    Color(red: 0.96, green: 0.98, blue: 0.99),
+                    Color(red: 0.98, green: 0.99, blue: 1.0)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
 
             ScrollView {
                 VStack(spacing: 0) {
@@ -14,73 +22,118 @@ struct HomeView: View {
                     HomeHeaderView()
 
                     // Main Content
-                    VStack(spacing: 24) {
-                        // Subtitle Badge
-                        HStack {
+                    VStack(spacing: 28) {
+                        // Subtitle Badge with enhanced design
+                        HStack(spacing: 8) {
                             Image(systemName: "star.fill")
+                                .font(.system(size: 14))
                                 .foregroundColor(Color(red: 0, green: 0.667, blue: 0.667))
                             Text("منصة موثوقة ومرخصة")
-                                .font(.system(size: 12, weight: .semibold))
+                                .font(.system(size: 13, weight: .bold))
                                 .foregroundColor(Color(red: 0, green: 0.667, blue: 0.667))
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(Color(red: 0, green: 0.667, blue: 0.667).opacity(0.1))
-                        .cornerRadius(20)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .background(
+                            LinearGradient(
+                                colors: [
+                                    Color(red: 0, green: 0.667, blue: 0.667).opacity(0.15),
+                                    Color(red: 0, green: 0.667, blue: 0.667).opacity(0.08)
+                                ],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                        .cornerRadius(25)
+                        .shadow(color: Color(red: 0, green: 0.667, blue: 0.667).opacity(0.2), radius: 8, x: 0, y: 4)
                         .frame(maxWidth: .infinity, alignment: .center)
 
-                        // Main Heading
-                        VStack(spacing: 8) {
+                        // Main Heading with gradient
+                        VStack(spacing: 12) {
                             Text("معاً نصنع")
-                                .font(.system(size: 28, weight: .bold))
+                                .font(.system(size: 32, weight: .black))
                                 .foregroundColor(Color(red: 0, green: 0.2, blue: 0.4))
 
                             Text("الفرق في حياة الناس")
-                                .font(.system(size: 28, weight: .bold))
-                                .foregroundColor(Color(red: 0, green: 0.667, blue: 0.667))
+                                .font(.system(size: 32, weight: .black))
+                                .foregroundStyle(
+                                    LinearGradient(
+                                        colors: [
+                                            Color(red: 0, green: 0.667, blue: 0.667),
+                                            Color(red: 0.2, green: 0.8, blue: 0.8)
+                                        ],
+                                        startPoint: .leading,
+                                        endPoint: .trailing
+                                    )
+                                )
                         }
                         .frame(maxWidth: .infinity, alignment: .center)
 
-                        // Description
-                        Text("انضم إلى آلاف المشرعين في دعم الحملات الموثوقة والمرخصة رسمياً")
-                            .font(.system(size: 14, weight: .regular))
-                            .foregroundColor(.gray)
+                        // Description with better styling
+                        Text("انضم إلى آلاف المتبرعين في دعم الحملات الموثوقة والمرخصة رسمياً")
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundColor(Color(red: 0.4, green: 0.4, blue: 0.5))
                             .multilineTextAlignment(.center)
+                            .lineSpacing(4)
+                            .padding(.horizontal, 8)
 
-                        // CTA Button
-                        AppButton(title: "استكشف الحملات", action: {
+                        // Enhanced CTA Button
+                        Button(action: {
                             Router.shared.navigate(to: "/campaigns")
-                        })
+                        }) {
+                            HStack(spacing: 12) {
+                                Text("استكشف الحملات")
+                                    .font(.system(size: 17, weight: .bold))
+                                Image(systemName: "arrow.left")
+                                    .font(.system(size: 16, weight: .bold))
+                            }
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 18)
+                            .background(
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 0, green: 0.667, blue: 0.667),
+                                        Color(red: 0.2, green: 0.8, blue: 0.8)
+                                    ],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
+                            )
+                            .cornerRadius(16)
+                            .shadow(color: Color(red: 0, green: 0.667, blue: 0.667).opacity(0.4), radius: 12, x: 0, y: 6)
+                        }
+                        .padding(.top, 8)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 32)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 36)
 
-                    // Stats
+                    // Stats with enhanced design
                     StatsSection()
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, 20)
                         .padding(.vertical, 24)
 
                     // Badges
                     BadgesSection()
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, 20)
                         .padding(.vertical, 24)
 
                     // How It Works
                     HowItWorksSection()
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, 20)
                         .padding(.vertical, 24)
 
                     // Trust Section
                     TrustSection()
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, 20)
                         .padding(.vertical, 24)
 
                     // Campaigns
                     CampaignsSection(viewModel: viewModel)
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, 20)
                         .padding(.vertical, 24)
                 }
-                .padding(.bottom, 32)
+                .padding(.bottom, 100)
             }
 
             // Bottom Navigation
@@ -93,7 +146,7 @@ struct HomeView: View {
 }
 
 // MARK: - Header View
-struct HomeHeaderView: View {
+private struct HomeHeaderView: View {
     var body: some View {
         HStack {
             Image(systemName: "bell")
@@ -125,57 +178,123 @@ struct HomeHeaderView: View {
 }
 
 // MARK: - Stats Section
-struct StatsSection: View {
+private struct StatsSection: View {
     var body: some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 12) {
-                StatCard(icon: "heart.fill", value: "24", label: "حملة نشطة", iconColor: Color(red: 0, green: 0.667, blue: 0.667))
-                StatCard(icon: "person.fill", value: "1,247", label: "مشروع نشط", iconColor: Color(red: 0.2, green: 0.8, blue: 0.8))
+        VStack(spacing: 16) {
+            HStack(spacing: 16) {
+                EnhancedStatCard(icon: "heart.fill", value: "24", label: "حملة نشطة", 
+                               colors: [Color(red: 0, green: 0.667, blue: 0.667), Color(red: 0.2, green: 0.8, blue: 0.8)])
+                EnhancedStatCard(icon: "person.fill", value: "1,247", label: "مشروع نشط", 
+                               colors: [Color(red: 0.2, green: 0.4, blue: 0.8), Color(red: 0.3, green: 0.5, blue: 0.9)])
             }
 
-            HStack(spacing: 12) {
-                StatCard(icon: "clock.fill", value: "1.2M", label: "دينار مجموع", iconColor: Color(red: 0.8, green: 0.4, blue: 0.8))
-                StatCard(icon: "checkmark.circle.fill", value: "3,421", label: "أسرة مستفيدة", iconColor: Color(red: 0.8, green: 0.6, blue: 0.2))
+            HStack(spacing: 16) {
+                EnhancedStatCard(icon: "dollarsign.circle.fill", value: "1.2M", label: "دينار مجموع", 
+                               colors: [Color(red: 0.8, green: 0.4, blue: 0.8), Color(red: 0.9, green: 0.5, blue: 0.9)])
+                EnhancedStatCard(icon: "checkmark.circle.fill", value: "3,421", label: "أسرة مستفيدة", 
+                               colors: [Color(red: 0.8, green: 0.6, blue: 0.2), Color(red: 0.9, green: 0.7, blue: 0.3)])
             }
         }
+    }
+}
+
+private struct EnhancedStatCard: View {
+    let icon: String
+    let value: String
+    let label: String
+    let colors: [Color]
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Image(systemName: icon)
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(
+                        LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+                    )
+                Spacer()
+            }
+            
+            VStack(alignment: .leading, spacing: 4) {
+                Text(value)
+                    .font(.system(size: 28, weight: .black))
+                    .foregroundColor(Color(red: 0, green: 0.2, blue: 0.4))
+                
+                Text(label)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.6))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(20)
+        .background(
+            RoundedRectangle(cornerRadius: 20)
+                .fill(Color.white)
+                .shadow(color: colors[0].opacity(0.15), radius: 15, x: 0, y: 8)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(
+                    LinearGradient(colors: [colors[0].opacity(0.3), colors[1].opacity(0.1)], 
+                                 startPoint: .topLeading, endPoint: .bottomTrailing),
+                    lineWidth: 1
+                )
+        )
     }
 }
 
 // MARK: - Badges Section
-struct BadgesSection: View {
+private struct BadgesSection: View {
     var body: some View {
-        HStack(spacing: 12) {
-            BadgeItem(icon: "checkmark.circle.fill", label: "موثوق", color: Color(red: 0, green: 0.667, blue: 0.667))
-            BadgeItem(icon: "list.clipboard.fill", label: "نشافة", color: Color(red: 0.2, green: 0.8, blue: 0.8))
-            BadgeItem(icon: "lock.shield.fill", label: "آمن 100%", color: Color(red: 0.2, green: 0.8, blue: 0.2))
+        HStack(spacing: 14) {
+            EnhancedBadgeItem(icon: "checkmark.seal.fill", label: "موثوق", 
+                            colors: [Color(red: 0, green: 0.667, blue: 0.667), Color(red: 0.2, green: 0.8, blue: 0.8)])
+            EnhancedBadgeItem(icon: "doc.text.fill", label: "شفافية", 
+                            colors: [Color(red: 0.2, green: 0.4, blue: 0.8), Color(red: 0.3, green: 0.5, blue: 0.9)])
+            EnhancedBadgeItem(icon: "lock.shield.fill", label: "آمن 100%", 
+                            colors: [Color(red: 0.2, green: 0.8, blue: 0.2), Color(red: 0.3, green: 0.9, blue: 0.3)])
         }
     }
 }
 
-struct BadgeItem: View {
+private struct EnhancedBadgeItem: View {
     let icon: String
     let label: String
-    let color: Color
+    let colors: [Color]
 
     var body: some View {
-        VStack(spacing: 8) {
-            Image(systemName: icon)
-                .font(.system(size: 24))
-                .foregroundColor(color)
+        VStack(spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(colors: colors.map { $0.opacity(0.15) }, 
+                                     startPoint: .topLeading, endPoint: .bottomTrailing)
+                    )
+                    .frame(width: 56, height: 56)
+                
+                Image(systemName: icon)
+                    .font(.system(size: 26, weight: .bold))
+                    .foregroundStyle(
+                        LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+                    )
+            }
 
             Text(label)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundColor(color)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(Color(red: 0, green: 0.2, blue: 0.4))
         }
         .frame(maxWidth: .infinity)
-        .padding(12)
-        .background(color.opacity(0.1))
-        .cornerRadius(12)
+        .padding(.vertical, 20)
+        .background(
+            RoundedRectangle(cornerRadius: 18)
+                .fill(Color.white)
+                .shadow(color: colors[0].opacity(0.15), radius: 12, x: 0, y: 6)
+        )
     }
 }
 
 // MARK: - How It Works Section
-struct HowItWorksSection: View {
+private struct HowItWorksSection: View {
     var body: some View {
         VStack(spacing: 16) {
             VStack(spacing: 4) {
@@ -198,79 +317,124 @@ struct HowItWorksSection: View {
     }
 }
 
-struct StepItem: View {
+private struct StepItem: View {
     let number: Int
     let title: String
     let description: String
 
-    var colors: [Color] = [
-        Color(red: 0, green: 0.667, blue: 0.667),
-        Color(red: 0.2, green: 0.4, blue: 0.8),
-        Color(red: 0.8, green: 0.4, blue: 0.8)
+    var gradientColors: [[Color]] = [
+        [Color(red: 0, green: 0.667, blue: 0.667), Color(red: 0.2, green: 0.8, blue: 0.8)],
+        [Color(red: 0.2, green: 0.4, blue: 0.8), Color(red: 0.3, green: 0.5, blue: 0.9)],
+        [Color(red: 0.8, green: 0.4, blue: 0.8), Color(red: 0.9, green: 0.5, blue: 0.9)]
     ]
 
     var body: some View {
-        HStack(spacing: 16) {
-            Text("\(number)")
-                .font(.system(size: 16, weight: .bold))
-                .foregroundColor(.white)
-                .frame(width: 32, height: 32)
-                .background(colors[number - 1])
-                .cornerRadius(8)
+        HStack(spacing: 18) {
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: gradientColors[number - 1],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 48, height: 48)
+                    .shadow(color: gradientColors[number - 1][0].opacity(0.4), radius: 8, x: 0, y: 4)
+                
+                Text("\(number)")
+                    .font(.system(size: 20, weight: .black))
+                    .foregroundColor(.white)
+            }
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(title)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(size: 16, weight: .bold))
                     .foregroundColor(Color(red: 0, green: 0.2, blue: 0.4))
 
                 Text(description)
-                    .font(.system(size: 12, weight: .regular))
-                    .foregroundColor(.gray)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.6))
+                    .lineSpacing(2)
             }
 
             Spacer()
         }
-        .padding(12)
-        .background(Color.white)
-        .cornerRadius(12)
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .padding(18)
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color.white)
+                .shadow(color: .black.opacity(0.08), radius: 12, x: 0, y: 6)
+        )
     }
 }
 
 // MARK: - Trust Section
-struct TrustSection: View {
+private struct TrustSection: View {
     var body: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 12) {
-                Image(systemName: "shield.checkerboard")
-                    .font(.system(size: 40))
-                    .foregroundColor(Color(red: 0, green: 0.667, blue: 0.667))
-                    .frame(width: 60, height: 60)
-                    .background(Color(red: 0, green: 0.667, blue: 0.667).opacity(0.1))
-                    .cornerRadius(12)
+        VStack(spacing: 20) {
+            VStack(spacing: 20) {
+                ZStack {
+                    Circle()
+                        .fill(Color.white.opacity(0.2))
+                        .frame(width: 80, height: 80)
+                    
+                    Image(systemName: "shield.checkered")
+                        .font(.system(size: 40, weight: .bold))
+                        .foregroundColor(.white)
+                }
 
-                VStack(spacing: 8) {
-                    Text("تضمن وصول تبرعك")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(Color(red: 0, green: 0.2, blue: 0.4))
+                VStack(spacing: 10) {
+                    Text("نضمن وصول تبرعك")
+                        .font(.system(size: 20, weight: .black))
+                        .foregroundColor(.white)
 
-                    Text("جميع الحملات المرخصة وموثقة ومراقبة من وزارة التنمية")
-                        .font(.system(size: 13, weight: .regular))
-                        .foregroundColor(.gray)
+                    Text("جميع الحملات مرخصة وموثقة ومراقبة من وزارة التنمية الاجتماعية")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(.white.opacity(0.95))
                         .multilineTextAlignment(.center)
+                        .lineSpacing(4)
+                        .padding(.horizontal, 8)
                 }
             }
-            .padding(20)
-            .background(Color(red: 0, green: 0.667, blue: 0.667))
-            .cornerRadius(16)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 32)
+            .padding(.horizontal, 24)
+            .background(
+                LinearGradient(
+                    colors: [
+                        Color(red: 0, green: 0.667, blue: 0.667),
+                        Color(red: 0.2, green: 0.8, blue: 0.8)
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .cornerRadius(20)
+            .shadow(color: Color(red: 0, green: 0.667, blue: 0.667).opacity(0.3), radius: 15, x: 0, y: 8)
 
-            AppButton(title: "اطلع على التقارير", action: {}, style: .primary)
+            Button(action: {
+                Router.shared.navigate(to: "/statistics")
+            }) {
+                HStack(spacing: 10) {
+                    Image(systemName: "chart.bar.doc.horizontal")
+                        .font(.system(size: 16, weight: .bold))
+                    Text("اطلع على التقارير")
+                        .font(.system(size: 16, weight: .bold))
+                }
+                .foregroundColor(Color(red: 0, green: 0.667, blue: 0.667))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 16)
+                .background(Color.white)
+                .cornerRadius(14)
+                .shadow(color: .black.opacity(0.08), radius: 10, x: 0, y: 5)
+            }
         }
     }
 }
 
 // MARK: - Campaigns Section
-struct CampaignsSection: View {
+private struct CampaignsSection: View {
     let viewModel: HomeViewModel
 
     var body: some View {
@@ -284,102 +448,166 @@ struct CampaignsSection: View {
     }
 }
 
-struct CampaignCardView: View {
+private struct CampaignCardView: View {
     let campaign: Campaign
+    
+    var categoryGradient: [Color] {
+        switch campaign.category {
+        case "ملابس": return [Color(red: 0.8, green: 0.6, blue: 0.2), Color(red: 0.9, green: 0.7, blue: 0.3)]
+        case "صحة": return [Color(red: 0.2, green: 0.4, blue: 0.8), Color(red: 0.3, green: 0.5, blue: 0.9)]
+        default: return [Color(red: 0.8, green: 0.2, blue: 0.8), Color(red: 0.9, green: 0.3, blue: 0.9)]
+        }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
-            ZStack {
-                Color(red: 0.8, green: 0.2, blue: 0.8)
+            ZStack(alignment: .topLeading) {
+                LinearGradient(
+                    colors: categoryGradient,
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
 
                 VStack(alignment: .leading) {
                     HStack {
-                        HStack(spacing: 4) {
-                            Image(systemName: "star.fill")
-                            Text("مميزة")
+                        if campaign.isFeatured {
+                            HStack(spacing: 6) {
+                                Image(systemName: "star.fill")
+                                    .font(.system(size: 11))
+                                Text("مميزة")
+                                    .font(.system(size: 12, weight: .bold))
+                            }
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(Color.white.opacity(0.25))
+                            .cornerRadius(20)
                         }
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(Color(red: 1, green: 0.6, blue: 0.2))
-                        .foregroundColor(.white)
-                        .font(.system(size: 11, weight: .semibold))
-                        .cornerRadius(4)
 
                         Spacer()
 
-                        Text(campaign.category)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(Color.white.opacity(0.2))
-                            .foregroundColor(.white)
-                            .font(.system(size: 12, weight: .semibold))
-                            .cornerRadius(4)
+                        HStack(spacing: 6) {
+                            Image(systemName: "tag.fill")
+                                .font(.system(size: 10))
+                            Text(campaign.category)
+                                .font(.system(size: 12, weight: .semibold))
+                        }
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Color.white.opacity(0.25))
+                        .cornerRadius(20)
                     }
 
                     Spacer()
 
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 10) {
                         Text(campaign.title)
-                            .font(.system(size: 18, weight: .bold))
+                            .font(.system(size: 20, weight: .black))
                             .foregroundColor(.white)
 
                         Text(campaign.organization)
-                            .font(.system(size: 12, weight: .regular))
-                            .foregroundColor(.white.opacity(0.9))
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundColor(.white.opacity(0.95))
                     }
                 }
-                .padding(16)
+                .padding(20)
             }
-            .frame(height: 180)
+            .frame(height: 200)
 
-            VStack(spacing: 12) {
-                HStack {
-                    Text(campaign.description)
-                        .font(.system(size: 13, weight: .regular))
-                        .foregroundColor(.gray)
-                        .lineLimit(2)
+            VStack(spacing: 16) {
+                Text(campaign.description)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(Color(red: 0.4, green: 0.4, blue: 0.5))
+                    .lineLimit(2)
+                    .lineSpacing(3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 4) {
+                            Text("\(Int(campaign.collected))")
+                                .font(.system(size: 16, weight: .bold))
+                                .foregroundColor(Color(red: 0, green: 0.2, blue: 0.4))
+                            Text("د.أ")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundColor(.gray)
+                        }
+                        
+                        ZStack(alignment: .leading) {
+                            RoundedRectangle(cornerRadius: 6)
+                                .fill(Color.gray.opacity(0.15))
+                                .frame(height: 8)
+                            
+                            RoundedRectangle(cornerRadius: 6)
+                                .fill(
+                                    LinearGradient(
+                                        colors: categoryGradient,
+                                        startPoint: .leading,
+                                        endPoint: .trailing
+                                    )
+                                )
+                                .frame(width: UIScreen.main.bounds.width * 0.35 * CGFloat(campaign.progress), height: 8)
+                        }
+                        .frame(width: UIScreen.main.bounds.width * 0.35)
+                    }
 
                     Spacer()
-                }
 
-                HStack(spacing: 8) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text("من")
-                            Text("\(Int(campaign.collected))")
-                                .font(.system(size: 13, weight: .bold))
-                            Text("د.ا")
+                    VStack(spacing: 6) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "person.2.fill")
+                                .font(.system(size: 14))
+                            Text("\(campaign.participants)")
+                                .font(.system(size: 16, weight: .bold))
                         }
-                        .font(.system(size: 12))
-                        .foregroundColor(.gray)
-
-                        ProgressView(value: campaign.progress)
-                            .tint(Color(red: 0.8, green: 0.2, blue: 0.8))
-                    }
-
-                    VStack(alignment: .trailing, spacing: 4) {
-                        Text("\(campaign.participants)")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(Color(red: 0, green: 0.2, blue: 0.4))
+                        .foregroundColor(Color(red: 0, green: 0.2, blue: 0.4))
 
                         Text("مشارك")
-                            .font(.system(size: 11, weight: .regular))
+                            .font(.system(size: 12, weight: .semibold))
                             .foregroundColor(.gray)
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Color.gray.opacity(0.08))
+                    .cornerRadius(12)
                 }
 
-                AppButton(title: "تبرع الآن", action: {}, style: .secondary)
+                Button(action: {}) {
+                    HStack(spacing: 10) {
+                        Image(systemName: "heart.fill")
+                            .font(.system(size: 14))
+                        Text("تبرع الآن")
+                            .font(.system(size: 16, weight: .bold))
+                    }
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(
+                        LinearGradient(
+                            colors: categoryGradient,
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    )
+                    .cornerRadius(12)
+                    .shadow(color: categoryGradient[0].opacity(0.3), radius: 8, x: 0, y: 4)
+                }
             }
-            .padding(16)
+            .padding(20)
             .background(Color.white)
         }
-        .cornerRadius(12)
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .cornerRadius(20)
+        .shadow(color: .black.opacity(0.12), radius: 20, x: 0, y: 10)
+        .overlay(
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(Color.gray.opacity(0.1), lineWidth: 1)
+        )
     }
 }
 
 // MARK: - Bottom Navigation
-struct BottomNavigationView: View {
+private struct BottomNavigationView: View {
     var body: some View {
         HStack(spacing: 0) {
             NavigationTab(icon: "person.fill", label: "حسابي", route: "/account")
@@ -393,7 +621,7 @@ struct BottomNavigationView: View {
     }
 }
 
-struct NavigationTab: View {
+private struct NavigationTab: View {
     let icon: String
     let label: String
     var isActive: Bool = false

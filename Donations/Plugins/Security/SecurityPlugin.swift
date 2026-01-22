@@ -15,9 +15,8 @@ final class SecurityPlugin: ApplicationService {
     }
 
     private func configureSecurityFlags() {
-        // Disable screenshots in release builds
-        if isRelease {
-            window?.isSecureTextEntry = true
-        }
+        // Security configuration can be added here
+        // Note: Screenshot prevention requires additional configuration
+        // in Info.plist or using FieldMask views
     }
 }

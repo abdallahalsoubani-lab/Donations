@@ -4,31 +4,31 @@ import SwiftUI
 final class ViewFactory {
     static func makeRootView() -> UIViewController {
         let homeView = HomeView()
-        return UIHostingController(rootViewController: homeView)
+        return UIHostingController(rootView: homeView)
     }
 
     static func makeHomeView() -> UIViewController {
         let homeView = HomeView()
-        return UIHostingController(rootViewController: homeView)
+        return UIHostingController(rootView: homeView)
     }
 
     static func makeCampaignsView() -> UIViewController {
         let campaignsView = CampaignsView()
-        return UIHostingController(rootViewController: campaignsView)
+        return UIHostingController(rootView: campaignsView)
     }
 
     static func makeStatisticsView() -> UIViewController {
         let statisticsView = StatisticsView()
-        return UIHostingController(rootViewController: statisticsView)
+        return UIHostingController(rootView: statisticsView)
     }
 
     static func makeProfileView() -> UIViewController {
         let profileView = ProfileView()
-        return UIHostingController(rootViewController: profileView)
+        return UIHostingController(rootView: profileView)
     }
 
     static func makeAppGuideView() -> UIViewController {
         let appGuideView = AppGuideView()
-        return UIHostingController(rootViewController: appGuideView)
+        return UIHostingController(rootView: appGuideView)
     }
 }

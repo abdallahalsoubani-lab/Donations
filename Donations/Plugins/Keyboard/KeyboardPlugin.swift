@@ -6,8 +6,8 @@ final class KeyboardPlugin: ApplicationService {
     }
 
     private func configureKeyboardManager() {
-        IQKeyboardManager.shared.isEnabled = true
-        IQKeyboardManager.shared.shouldResignOnTouchOutside = true
+        IQKeyboardManager.shared.enable = true
+        IQKeyboardManager.shared.resignOnTouchOutside = true
         IQKeyboardManager.shared.enableAutoToolbar = true
     }
 }

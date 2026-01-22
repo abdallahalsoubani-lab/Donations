@@ -1,11 +1,11 @@
 import Foundation
+import FirebaseCore
 
 final class FirebasePlugin: ApplicationService {
     func start() {
-        // Firebase initialization will be done here
-        // For now, this is a placeholder
+        FirebaseApp.configure()
         #if DEBUG
-        print("FirebasePlugin: Firebase initialization in progress...")
+        print("FirebasePlugin: Firebase initialized successfully")
         #endif
     }
 }
